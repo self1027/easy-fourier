@@ -1,0 +1,182 @@
+{
+  "app_title": "Transformada de Fourier Interativa",
+  "sections": {
+    "introduction": {
+      "title": "O que é a Transformada de Fourier?",
+      "definition": "A Transformada de Fourier pega um sinal no tempo (como áudio) e mostra do que ele é feito em termos de frequências.",
+      "prism_analogy": "É como um prisma que separa a luz: aqui, o sinal é “quebrado” nas frequências que o compõem.",
+      "intuition": "Na prática, ela responde: quais frequências existem no sinal e quão fortes elas são?",
+      "frequency_meaning": "Cada frequência representa uma oscilação repetitiva dentro do sinal.",
+      "example": "Um som complexo pode ser visto como a soma de vários tons simples (senóides)."
+    },
+
+    "signal_model": {
+      "title": "Modelagem de Sinais",
+      "analog_signal": "Um sinal analógico é contínuo no tempo e pode ser representado como uma função.",
+      "digital_signal": "Um sinal digital é discreto: uma sequência de valores obtidos a partir do sinal original.",
+      "sampling_definition": "Esse processo é chamado de amostragem.",
+      "sampling_rate": "A taxa de amostragem indica quantas amostras por segundo são coletadas.",
+      "waveform": "O gráfico de um sinal ao longo do tempo é chamado de forma de onda (waveform)."
+    },
+
+    "how_it_works": {
+      "title": "Como Funciona?",
+      "main_idea": "A Transformada de Fourier compara o sinal com ondas senoidais de várias frequências.",
+      "prototypes": "Cada senóide funciona como um “molde” de frequência.",
+      "similarity": "Ela mede o quanto o sinal se parece com cada uma dessas ondas.",
+      "frequency_sweep": "Esse processo é feito para todas as frequências possíveis.",
+      "spectrum": "O resultado é o espectro de frequência, mostrando as intensidades.",
+      "reconstruction": "O sinal original pode ser reconstruído somando todas essas ondas ponderadas."
+    },
+
+    "phase_and_similarity": {
+      "title": "Fase e Medida de Similaridade",
+      "phase": "A fase indica o deslocamento no tempo de uma onda senoidal.",
+      "phase_importance": "Para cada frequência, escolhe-se a fase que melhor se encaixa no sinal.",
+      "similarity_integral": "A similaridade é medida pelo produto ao longo do tempo.",
+      "interpretation": "Valores altos indicam que os sinais são parecidos; valores baixos indicam cancelamento.",
+      "inner_product": "Matematicamente, isso é equivalente a um produto interno."
+    },
+
+    "real_fourier_definition": {
+      "title": "Definição Real (Magnitude e Fase)",
+      "magnitude": "A magnitude indica o quanto uma frequência está presente no sinal.",
+      "phase_coef": "A fase indica o deslocamento ideal dessa frequência.",
+      "optimization": "A magnitude é encontrada buscando a melhor fase possível.",
+      "meaning": "Isso separa claramente intensidade e fase de cada frequência."
+    },
+
+    "complex_formulation": {
+      "title": "Formulação Complexa",
+      "complex_numbers": "Números complexos permitem representar magnitude e fase ao mesmo tempo.",
+      "euler": "A relação de Euler conecta exponenciais e senóides.",
+      "fourier_transform": "A Transformada de Fourier é definida matematicamente.",
+      "real_part": "A parte real corresponde aos cossenos.",
+      "imag_part": "A parte imaginária corresponde aos senos.",
+      "magnitude": "A magnitude da transformada indica a intensidade da frequência.",
+      "phase": "O ângulo do número complexo representa a fase.",
+      "advantage": "Assim, não é necessário ajustar a fase manualmente."
+    },
+
+    "reconstruction": {
+      "title": "Reconstrução do Sinal",
+      "idea": "É possível recuperar o sinal original a partir das frequências.",
+      "formula": "A reconstrução é feita somando todas as componentes de frequência.",
+      "interpretation": "O sinal é uma soma contínua de ondas senoidais.",
+      "duality": "A transformada e a inversa têm formas muito parecidas.",
+      "information": "Idealmente, nenhuma informação é perdida."
+    },
+
+    "frequency_analysis": {
+      "title": "Interpretação do Espectro",
+      "fundamental": "A menor frequência importante é chamada de fundamental.",
+      "harmonics": "Múltiplos dessa frequência são os harmônicos.",
+      "partials": "Cada componente individual é um parcial.",
+      "energy_distribution": "A distribuição de energia define o “conteúdo” do sinal."
+    },
+
+    "limitations_time": {
+      "title": "Limitação Temporal",
+      "global_analysis": "A Transformada de Fourier analisa o sinal inteiro de uma vez.",
+      "missing_time": "Ela não mostra quando uma frequência aparece.",
+      "example": "Dois sinais diferentes podem ter o mesmo espectro.",
+      "consequence": "Ou seja, perde-se informação de tempo."
+    },
+
+    "digital_domain": {
+      "title": "Processamento Digital",
+      "discretization": "Para usar no computador, o sinal precisa ser discretizado.",
+      "riemann_sum": "Integrais são aproximadas por somas.",
+      "dtft": "A versão discreta teórica usa somas infinitas.",
+      "finite_signal": "Na prática, usamos apenas um número finito de pontos.",
+      "dft": "A DFT calcula frequências discretas.",
+      "formula": "A DFT define como extrair frequências de um sinal discreto.",
+      "frequency_mapping": "Cada índice k corresponde a uma frequência real.",
+      "nyquist": "A frequência máxima representável é metade da taxa de amostragem.",
+      "aliasing": "Frequências maiores que isso causam distorções (aliasing).",
+      "nyquist_explanation": "A frequência de Nyquist (metade da taxa de amostragem) é o limite teórico: acima dela, as frequências não podem ser distinguidas e 'espelham' para baixo.",
+      "aliasing_intuition": "Esse efeito de espelhamento é o que causa o aliasing, onde tons agudos são interpretados erroneamente como tons graves."
+    },
+
+    "fft": {
+      "title": "FFT (Fast Fourier Transform)",
+      "problem": "Calcular a DFT diretamente é lento (O(N²)).",
+      "solution": "A FFT reduz o custo para O(N log N).",
+      "impact": "Isso permite processamento rápido e até em tempo real.",
+      "usage": "Muito usada em áudio, imagem e telecomunicações."
+    },
+
+    "stft": {
+      "title": "Short-Time Fourier Transform (STFT)",
+      "idea": "Divide o sinal em pequenos trechos e analisa cada um.",
+      "window": "Uma janela seleciona uma parte do sinal.",
+      "sliding": "Essa janela é deslocada ao longo do tempo.",
+      "formula": "A STFT aplica Fourier em janelas do sinal.",
+      "m": "Índice do tempo (frame).",
+      "k": "Índice da frequência.",
+      "hop_size": "H define o quanto a janela se move.",
+      "window_length": "N define o tamanho da janela."
+    },
+
+    "spectrogram": {
+      "title": "Espectrograma",
+      "definition": "É a energia das frequências ao longo do tempo.",
+      "formula": "O espectrograma é baseado na magnitude da STFT.",
+      "axes": "Horizontal: tempo | Vertical: frequência.",
+      "interpretation": "A intensidade mostra quanta energia existe naquele ponto.",
+      "visual": "É exibido como uma imagem (mapa de calor)."
+    },
+
+    "time_frequency_tradeoff": {
+      "title": "Trade-off Tempo vs Frequência",
+      "short_window": "Janelas curtas mostram melhor quando algo acontece.",
+      "long_window": "Janelas longas mostram melhor quais frequências existem.",
+      "tradeoff": "Não dá para ter precisão máxima nos dois ao mesmo tempo.",
+      "reason": "Essa é uma limitação fundamental da análise."
+    },
+
+    "musical_application": {
+      "title": "Aplicações Musicais",
+      "timbre": "O timbre depende das frequências presentes.",
+      "instrument_difference": "Instrumentos diferentes têm espectros diferentes.",
+      "vibrato": "Variações de frequência aparecem como borrões no espectro.",
+      "transients": "Ataques rápidos aparecem como linhas verticais.",
+      "partials_decay": "As frequências perdem energia com o tempo."
+    },
+
+    "practical_considerations": {
+      "title": "Considerações Práticas",
+      "finite_duration": "Sinais reais têm duração limitada.",
+      "window_effect": "A escolha da janela influencia o resultado.",
+      "rectangular_window": "Janelas simples podem causar distorções.",
+      "better_windows": "Janelas suaves reduzem esses problemas.",
+      "redundancy": "Parte do espectro é repetida em sinais reais.",
+      "half_spectrum": "Por isso, só metade dos dados já é suficiente.",
+      "windowing_leakage": "Ao analisar trechos finitos, as bordas do sinal podem causar 'vazamento espectral' (spectral leakage), criando frequências artificiais no gráfico.",
+      "window_comparison": "Enquanto a janela Retangular corta o sinal abruptamente, janelas como a de Hann suavizam as extremidades, reduzindo ruídos matemáticos e limpando o espectro."
+    }
+  },
+  
+  "captions": {
+    "figure_2_1": "Representação de Sinais Analógicos vs Digitais",
+    "figure_2_2": "Efeito do Alinhamento de Fase",
+    "figure_2_3": "Similaridade Construtiva vs Destrutiva",
+    "figure_2_4": "Representação no Plano Complexo",
+    "figure_2_5": "Exemplo de Espectro de Frequência",
+    "figure_2_6": "Perda de Informação Temporal na Fourier Global",
+    "figure_2_7": "Ilustração do Fenómeno de Aliasing",
+    "figure_2_8": "Análise por Janela Deslizante (STFT)",
+    "figure_2_9": "Exemplo de Espectrograma de Áudio",
+    "figure_2_10": "Vista Detalhada do Espectrograma"
+  },
+
+  "controls": {
+    "upload_audio": "Importar Áudio",
+    "play": "Tocar Áudio",
+    "pause": "Pausar",
+    "reset": "Reiniciar",
+    "add_frequencies": "Adicionar Frequências",
+    "current_frequencies_label": "Frequências Atuais:",
+    "processing_realtime": "Processando em tempo real..."
+  }
+}

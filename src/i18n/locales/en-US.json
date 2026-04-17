@@ -1,0 +1,9 @@
+{
+  "welcome": "Welcome to Fourier Transform",
+  "fourier_desc": "The mathematics that decomposes sound into frequencies.",
+  "controls": {
+    "play": "Play",
+    "pause": "Pause",
+    "upload": "Upload Audio"
+  }
+}
